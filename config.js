@@ -148,6 +148,8 @@ const CONFIG = {
             "桌面宠物奇宝Kitbot": "alpha-review-pdf/kitbot.pdf",
             "MicroDuck桌面助手": "alpha-review-pdf/microduck.pdf"
         },
+        betaReviewFeedback: {},
+        betaReviewPdfs: {},
         teamRepositories: {
             "桌面宠物团团": "https://gitee.com/rainy_C/software-tuantuan-demo-plan",
             "智能码表": "https://gitee.com/fallrainme/modern-software-engineering",

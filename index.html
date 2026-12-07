@@ -663,6 +663,7 @@
                 const section = document.createElement('div');
                 section.className = 'container investment-section';
                 if (round.title === 'Alpha Review') section.id = 'alpha-review';
+                else if (round.title === 'Beta Review') section.id = 'beta-review';
                 section.style.animationDelay = `${roundIdx * 0.1}s`;
                 
                 const formatScore = (val) => round.isDecimal ? val.toFixed(2) : val;
@@ -709,14 +710,18 @@
                         </div>
                     `;
 
-                    const pdf = round.title === 'Alpha Review' && CONFIG.investment?.alphaReviewPdfs?.[project.name];
+                    const pdf = round.title === 'Alpha Review'
+                        ? CONFIG.investment?.alphaReviewPdfs?.[project.name]
+                        : round.title === 'Beta Review'
+                            ? CONFIG.investment?.betaReviewPdfs?.[project.name]
+                            : null;
                     if (pdf) {
                         const preview = document.createElement('p');
                         preview.className = 'project-review-pdf';
                         const link = document.createElement('a');
                         link.href = pdf;
                         link.textContent = '预览汇报 PDF';
-                        link.setAttribute('aria-label', `预览${project.name}的 Alpha Review 汇报 PDF（新标签页）`);
+                        link.setAttribute('aria-label', `预览${project.name}的 ${round.title} 汇报 PDF（新标签页）`);
                         link.target = '_blank';
                         link.rel = 'noopener noreferrer';
                         preview.appendChild(link);
@@ -773,7 +778,11 @@
                         card.appendChild(mentor);
                     }
 
-                    const feedback = round.title === 'Alpha Review' && CONFIG.investment?.alphaReviewFeedback?.[project.name];
+                    const feedback = round.title === 'Alpha Review'
+                        ? CONFIG.investment?.alphaReviewFeedback?.[project.name]
+                        : round.title === 'Beta Review'
+                            ? CONFIG.investment?.betaReviewFeedback?.[project.name]
+                            : null;
                     if (feedback) {
                         const review = document.createElement('div');
                         review.className = 'project-feedback';
@@ -784,6 +793,7 @@
                             ['缺点', feedback.weaknesses],
                             ['改进建议', feedback.improvements]
                         ]) {
+                            if (!opinion) continue;
                             if (review.childElementCount) {
                                 const separator = document.createElement('span');
                                 separator.className = 'feedback-separator';
@@ -791,9 +801,9 @@
                                 separator.setAttribute('aria-hidden', 'true');
                                 review.appendChild(separator);
                             }
-                            review.appendChild(createFeedbackTrigger(project.name, label, opinion));
+                            review.appendChild(createFeedbackTrigger(project.name, label, opinion, round.title));
                         }
-                        card.appendChild(review);
+                        if (review.childElementCount) card.appendChild(review);
                     }
                     
                     grid.appendChild(card);
@@ -855,7 +865,7 @@
             }, 180);
         }
 
-        function createFeedbackTrigger(projectName, label, opinion) {
+        function createFeedbackTrigger(projectName, label, opinion, roundTitle = 'Alpha Review') {
             if (!feedbackPopover) {
                 feedbackPopover = document.createElement('div');
                 feedbackPopover.id = 'feedback-popover';
@@ -894,7 +904,7 @@
                 project.className = 'feedback-popover-project';
                 project.textContent = projectName;
                 const heading = document.createElement('h4');
-                heading.textContent = label === '改进建议' ? 'Beta 阶段改进建议' : label;
+                heading.textContent = roundTitle === 'Alpha Review' && label === '改进建议' ? 'Beta 阶段改进建议' : label;
                 feedbackPopover.replaceChildren(project, heading, createFeedbackParagraph(opinion));
                 feedbackPopover.scrollTop = 0;
                 feedbackPopover.hidden = false;
