@@ -149,7 +149,15 @@ const CONFIG = {
             "MicroDuck桌面助手": "alpha-review-pdf/microduck.pdf"
         },
         betaReviewFeedback: {},
-        betaReviewPdfs: {},
+        betaReviewPdfs: {
+            "生活感受器": "beta-review-pdf/here.pdf",
+            "桌面宠物团团": "beta-review-pdf/tuantuan.pdf",
+            "智能码表": "beta-review-pdf/smart-meter.pdf",
+            "桌面伙伴-忆友": "beta-review-pdf/yiyou.pdf",
+            "桌面机械臂": "beta-review-pdf/desktop-arm.pdf",
+            "桌面宠物奇宝Kitbot": "beta-review-pdf/kitbot.pdf",
+            "MicroDuck桌面助手": "beta-review-pdf/microduck.pdf"
+        },
         teamRepositories: {
             "桌面宠物团团": "https://gitee.com/rainy_C/software-tuantuan-demo-plan",
             "智能码表": "https://gitee.com/fallrainme/modern-software-engineering",
